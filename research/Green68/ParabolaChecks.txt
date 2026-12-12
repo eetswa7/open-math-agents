@@ -1,0 +1,25 @@
+p= 3, n=  9, ordered triples=    72, signed sum=    0, max plane mass=0.44444, scaled fourth moment=0.00463
+p= 3, n=  1, ordered triples=     0, signed sum=    0, max plane mass=0.50000, scaled fourth moment=0.04167
+p= 3, n=  3, ordered triples=     6, signed sum=    6, max plane mass=0.50000, scaled fourth moment=0.01389
+p= 3, n=  7, ordered triples=    30, signed sum=   18, max plane mass=0.52381, scaled fourth moment=0.02553
+p= 5, n= 25, ordered triples=  1800, signed sum=    0, max plane mass=0.24000, scaled fourth moment=0.00013
+p= 5, n=  9, ordered triples=    66, signed sum=  -18, max plane mass=0.32778, scaled fourth moment=0.00808
+p= 5, n=  5, ordered triples=    60, signed sum=  -60, max plane mass=0.35000, scaled fourth moment=0.13162
+p= 5, n= 16, ordered triples=   408, signed sum=  -12, max plane mass=0.36250, scaled fourth moment=0.00939
+p= 7, n= 49, ordered triples= 11760, signed sum=    0, max plane mass=0.16327, scaled fourth moment=0.00001
+p= 7, n= 20, ordered triples=   768, signed sum=  144, max plane mass=0.22500, scaled fourth moment=0.00840
+p= 7, n=  7, ordered triples=   210, signed sum=  210, max plane mass=0.26190, scaled fourth moment=0.26151
+p= 7, n= 20, ordered triples=   636, signed sum=  -24, max plane mass=0.20714, scaled fourth moment=0.00233
+p=11, n=121, ordered triples=130680, signed sum=    0, max plane mass=0.09917, scaled fourth moment=0.00000
+p=11, n= 46, ordered triples=  6918, signed sum=    6, max plane mass=0.12609, scaled fourth moment=0.00194
+p=11, n= 11, ordered triples=   990, signed sum=  990, max plane mass=0.17273, scaled fourth moment=0.44857
+p=11, n= 39, ordered triples=  3984, signed sum=  144, max plane mass=0.13147, scaled fourth moment=0.00069
+p=13, n=169, ordered triples=312312, signed sum=    0, max plane mass=0.08284, scaled fourth moment=0.00000
+p=13, n= 70, ordered triples= 21456, signed sum=-1140, max plane mass=0.10375, scaled fourth moment=0.00084
+p=13, n= 13, ordered triples=  1716, signed sum=-1716, max plane mass=0.14744, scaled fourth moment=0.51292
+p=13, n= 43, ordered triples=  4632, signed sum=  336, max plane mass=0.10972, scaled fourth moment=0.00035
+p=17, n=289, ordered triples=1248480, signed sum=    0, max plane mass=0.06228, scaled fourth moment=0.00000
+p=17, n=118, ordered triples= 83238, signed sum=-2118, max plane mass=0.07350, scaled fourth moment=0.00042
+p=17, n= 17, ordered triples=  4080, signed sum=-4080, max plane mass=0.11397, scaled fourth moment=0.60628
+p=17, n= 60, ordered triples= 10320, signed sum=  288, max plane mass=0.07800, scaled fourth moment=0.00012
+All checks passed.

@@ -1,0 +1,23 @@
+p= 5  d=1  seed=30  density=0.800  fourth=0.49280  global=0.41600  collinear (incl. repeats)=0.00000  diagonal=0.00000
+p= 7  d=1  seed=30  density=0.714  fourth=0.33444  global=0.27114  collinear (incl. repeats)=0.27988  diagonal=0.27988
+p=11  d=1  seed=30  density=0.818  fourth=0.48487  global=0.45154  collinear (incl. repeats)=0.50338  diagonal=0.50338
+p=13  d=1  seed=30  density=0.692  fourth=0.27552  global=0.24078  collinear (incl. repeats)=0.26764  diagonal=0.26764
+p=17  d=1  seed=30  density=0.647  fourth=0.20952  global=0.18217  collinear (incl. repeats)=0.22471  diagonal=0.22471
+p=19  d=1  seed=30  density=0.632  fourth=0.19015  global=0.16562  collinear (incl. repeats)=0.22831  diagonal=0.22831
+p= 5  d=2  seed=30  density=0.640  fourth=0.27034  global=0.17178  collinear (incl. repeats)=0.27264  diagonal=0.21120
+p= 7  d=2  seed=30  density=0.633  fourth=0.25036  global=0.16285  collinear (incl. repeats)=0.29024  diagonal=0.24700
+p=11  d=2  seed=30  density=0.628  fourth=0.21362  global=0.15658  collinear (incl. repeats)=0.26302  diagonal=0.22509
+p= 5  d=3  seed=30  density=0.640  fourth=0.29147  global=0.16872  collinear (incl. repeats)=0.27832  diagonal=0.20974
+p= 7  d=3  seed=30  density=0.618  fourth=0.23499  global=0.14630  collinear (incl. repeats)=0.24340  diagonal=0.19410
+p= 5  d=1  seed=68  density=0.200  fourth=0.04640  global=0.00800  collinear (incl. repeats)=-0.00000  diagonal=-0.00000
+p= 7  d=1  seed=68  density=0.286  fourth=0.05581  global=0.01749  collinear (incl. repeats)=0.05248  diagonal=0.05248
+p=11  d=1  seed=68  density=0.455  fourth=0.08845  global=0.05184  collinear (incl. repeats)=0.09016  diagonal=0.09016
+p=13  d=1  seed=68  density=0.385  fourth=0.05858  global=0.03141  collinear (incl. repeats)=0.02185  diagonal=0.02185
+p=17  d=1  seed=68  density=0.529  fourth=0.11332  global=0.08732  collinear (incl. repeats)=0.12050  diagonal=0.12050
+p=19  d=1  seed=68  density=0.526  fourth=0.10588  global=0.08252  collinear (incl. repeats)=0.12597  diagonal=0.12597
+p= 5  d=2  seed=68  density=0.600  fourth=0.25594  global=0.13459  collinear (incl. repeats)=0.17280  diagonal=0.13701
+p= 7  d=2  seed=68  density=0.673  fourth=0.29628  global=0.20764  collinear (incl. repeats)=0.30416  diagonal=0.26119
+p=11  d=2  seed=68  density=0.603  fourth=0.18880  global=0.13341  collinear (incl. repeats)=0.23744  diagonal=0.19942
+p= 5  d=3  seed=68  density=0.608  fourth=0.25878  global=0.13752  collinear (incl. repeats)=0.25405  diagonal=0.18703
+p= 7  d=3  seed=68  density=0.630  fourth=0.24877  global=0.15759  collinear (incl. repeats)=0.25022  diagonal=0.20094
+All checks passed.

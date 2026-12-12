@@ -1,0 +1,11 @@
+p= 3, split=False, n= 4, ordered triples=   0, mean centered cube correction=0.000000, max scaled fourth moment=0.866025
+p= 3, split=True, n= 4, ordered triples=   0, mean centered cube correction=0.000000, max scaled fourth moment=0.866025
+p= 5, split=False, n= 6, ordered triples=   0, mean centered cube correction=-0.000000, max scaled fourth moment=0.222018
+p= 5, split=True, n= 6, ordered triples=   6, mean centered cube correction=-0.512000, max scaled fourth moment=0.205932
+p= 7, split=False, n= 7, ordered triples=   6, mean centered cube correction=-1.119534, max scaled fourth moment=0.112568
+p= 7, split=True, n= 9, ordered triples=  36, mean centered cube correction=-2.833819, max scaled fourth moment=0.102213
+p=11, split=False, n=11, ordered triples=  42, mean centered cube correction=-4.543952, max scaled fourth moment=0.039545
+p=11, split=True, n=13, ordered triples=  84, mean centered cube correction=-5.259204, max scaled fourth moment=0.039515
+p=13, split=False, n=14, ordered triples=  60, mean centered cube correction=-5.352754, max scaled fourth moment=0.028867
+p=13, split=True, n=13, ordered triples=  66, mean centered cube correction=-3.707913, max scaled fourth moment=0.028872
+All checks passed.

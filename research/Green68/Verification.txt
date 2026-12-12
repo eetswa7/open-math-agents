@@ -1,0 +1,19 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CircleProduct.general_bounds {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) :
+  2 * (p ^ 2 + 1) ≤ Green68.maxNoThreeCollinear 4 p ∧ Green68.maxNoThreeCollinear 4 p ≤ p ^ 3 + 1
+CircleProduct.restricted_maximum {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) :
+  ∃ d,
+    CircleProduct.Anisotropic d ∧
+      IsGreatest {n | ∃ A, CircleProduct.prescribed d ⊆ A ∧ Green68.MeetsLinesInAtMost 2 A ∧ A.card = n}
+        ((p + 1) * (p + 3))
+CircleProduct.product_excludes_maximum {p : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) :
+  ∃ d,
+    CircleProduct.Anisotropic d ∧
+      ∀ (A : Finset (Fin 4 → ZMod p)),
+        Green68.MeetsLinesInAtMost 2 A → CircleProduct.prescribed d ⊆ A → A.card < Green68.maxNoThreeCollinear 4 p
+'CircleProduct.general_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleProduct.restricted_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleProduct.product_excludes_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleProduct.cap_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+b702e3a5a0f166b6a65a7d1ed4bf8bd7f4ae69323427c34263ce1f8a71e27fef  Green68Partial.lean
+'OMA.R_Green68_green_68_variants_f_four_polynomial_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]

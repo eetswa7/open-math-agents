@@ -1,0 +1,16 @@
+PaleyLift.lift_cap {p : ℕ} [Fact (Nat.Prime p)] {S : Finset (ZMod p)} (hs : PaleyLift.Clique S) {d : ZMod p}
+  (hd : d ≠ 0) (hn : ∀ (w : ZMod p), d ≠ w ^ 2) : Green68.MeetsLinesInAtMost 2 (PaleyLift.liftSet d S)
+PaleyLift.size {p : ℕ} [Fact (Nat.Prime p)] {d : ZMod p} (hd : d ≠ 0) (S : Finset (ZMod p)) :
+  (PaleyLift.liftSet d S).card = S.card * p
+PaleyLift.few_on_cubic {p : ℕ} [Fact (Nat.Prime p)] (S : Finset (ZMod p)) (d : ZMod p) {F : PaleyLift.Three (ZMod p)}
+  (hn : F ≠ 0) (hd : MvPolynomial.totalDegree F ≤ 3) :
+  {v ∈ PaleyLift.liftSet d S | (MvPolynomial.eval v) F = 0}.card ≤ 6 * p
+PaleyLift.consequence (inv : OMA.R_Green68_green_68_variants_f_four_polynomial_R2.H1) (ε : ℝ) :
+  0 < ε →
+    ∃ C,
+      ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], p ≠ 2 → ∀ (S : Finset (ZMod p)), PaleyLift.Clique S → ↑S.card ≤ C * ↑p ^ ε
+'PaleyLift.lift_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyLift.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyLift.few_on_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyLift.consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+f577d0cf1cdb6b53ebf32f3baa282218ad578f6e570dda2e81114a0860f4f77a  PaleySum.lean

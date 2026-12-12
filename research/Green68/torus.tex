@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{Green 68}\enspace /\enspace Finite geometry}
+\fancyhead[R]{\small\textsc{Local bound}}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\norm}[1]{N(#1)}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\newcommand{\s}{\smallskip}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Four-dimensional caps near a product of circles}\par\medskip
+{\large A local extremal estimate with bounded additive error}\par\medskip
+{\small Research note $\cdot$ Partial result for Green's Problem 68 $\cdot$ 11 December 2026}
+\end{center}
+\noindent
+Let $k=\F_p$ for an odd prime $p$, and identify $V=\F_{p^2}$ with a two-dimensional $k$-space. Write $N(x)=x^{p+1}$, let $\langle\ ,\ \rangle$ be its polar form divided by two, and put
+\[
+ U=\{x\in V:N(x)=1\},\qquad T=U\times U\subset V\times V.
+\]
+A cap meets every affine line in at most two points. The $p+1$ points of $U$ form a cap, as does $T$, by projecting a line onto a nonconstant coordinate. The problem asks for a bound $O_\varepsilon(p^{2+\varepsilon})$ for \emph{all} caps in $V\times V$.
+
+\begin{theorem}\label{thm:main}
+There are absolute $c>0$ and $C$ such that for all sufficiently large primes $p$,
+\[
+ (p+1)(p+3)\ \le\ \max_{A\ \mathrm{cap},\ |T\setminus A|\le cp^2}|A|
+ \ \le\ (p+1)(p+3)+C.
+\]
+For every prime $p\ge 5$ the maximum subject to $T\subseteq A$ is exactly $(p+1)(p+3)$. The conclusions hold for every invertible affine image of $T$.
+\end{theorem}
+
+\noindent
+We do not optimize the absolute constants. The proof allows arbitrary choices of the deleted and added points within the stated bound on deletions. It first charges most new points to deleted points outside exceptional rows and columns. A hole at the intersection of a row and a column can be counted twice. The main step bounds this double counting by studying the curves cut out on $T$ by lines joining two almost full planar arcs. The hypothesis on $T$ is essential to the argument. No step produces a dense product of circles inside an arbitrary large cap.
+
+\paragraph{Lower bound.}
+Write $\chi$ for the quadratic character, with $\chi(0)=0$. Choose $\lambda$ with
+$\chi(\lambda)=\chi(\lambda-1)=-1$. Such a pair exists for $p\ge5$. Choose a nonsquare $e\ne -1$ and use $\lambda=e((1+1/e)/2)^2$, so $\lambda-1=e((1-1/e)/2)^2$. Adjoin
+\[
+ (\{0\}\times U_\lambda)\ \cup\ (U_\lambda\times\{0\}),\qquad
+ U_\lambda=\{x:N(x)=\lambda\}.
+\]
+A secant of $T$ reaching the first axis must have antipodal first coordinates and hence meet that axis at a midpoint. If $b$ is the midpoint of two distinct elements $b\pm v$ of $U$, then $v\perp b$ and $N(v)=1-N(b)$. For $N(b)=\lambda$ this is impossible. Indeed in coordinates $N(X,Y)=X^2-dY^2$ for a nonsquare $d$, a generator of $b^\perp$ has norm $-d\lambda$, so $\lambda(\lambda-1)$ would be nonsquare. A repeated second coordinate would give norm one. Interchanging axes gives the same conclusion. A line connecting the two new sets cannot meet $T$, since a nonzero scalar multiple of an element of $U_\lambda$ has nonsquare norm. Each axis is itself a plane and its new points form a conic. This proves the lower bound.
+
+\paragraph{Exact upper bound for the full product.}
+For nonzero $x\in V$, consider the $t\in k\setminus\{0,1\}$ such that $x=(1-t)a+tb$ for some $a,b\in U$. If $x\in U$, take $a=b=x$. Otherwise, for every $a\in U$ with $\langle a,x\rangle\ne1$, put
+\[
+ t=\frac{N(x-a)}{2(1-\langle a,x\rangle)}
+   =1+\frac{N(x)-1}{2(1-\langle a,x\rangle)} .
+\]
+This is neither zero nor one, and $b=a+(x-a)/t$ lies on $U$. At most two $a$ are excluded. Each $t$ fixes $\langle a,x\rangle$, hence comes from at most two $a$. Thus there are at least $(p-1)/2$ valid parameters among $p-2$ possibilities. Two nonzero coordinates have a common valid parameter, so any point off $T$ with both coordinates nonzero lies on a secant of $T$. The two remaining axes contribute at most $p+1$ each by the plane bound below. The companion file \texttt{Green68Partial.lean} formalizes this bound and a matching construction using affine interpolation. The extension to $cp^2$ missing points below is a paper argument.
+
+\paragraph{Comparison with the unrestricted problem.}
+The same Lean file checks $2(p^2+1)\le f_4(p)\le p^3+1$ for $p\ge5$. For the lower bound use the signed cone construction from the prior problem notes \cite{Desk},
+\[
+ \{\pm(1,N(x),x):x\in V\}\ \cup\ \{(0,\pm1,0)\}.
+\]
+These points satisfy $rs=N(x)$. Any line through three of them lies on this quadric, since a quadratic in one parameter vanishes at three points. Its projection to $r$ must be constant. Indeed if nonconstant, the three $r$ values are $0,1,-1$, but the polar equation between the point $(0,\pm1,0)$ and either other point fails. In a fixed nonzero layer, anisotropy excludes lines. The zero layer has only two points. For the upper bound, fix two points of any cap of size at least two. The $p^2+p+1$ planes through their line partition the points off the line and each contributes at most $p-1$ further points by the plane bound. This yields $2+(p^2+p+1)(p-1)=p^3+1$.
+
+In particular $2(p^2+1)>(p+1)(p+3)$ for $p\ge5$. No maximum cap contains $T$. Theorem~\ref{thm:main} further implies that for all sufficiently large primes, every maximum cap misses a positive fraction of every affine image of $T$. The gap between the quadratic construction and the cubic upper bound remains.
+
+\section{The points away from exceptional rows and columns}
+We use the following classical facts. A plane cap has size at most $p+1$ for odd $p$. Indeed the pencil through a cap point gives at most $p+2$, and equality would make all lines through any cap point secants. The lines through an external point would then partition an odd set into pairs. Also, by Voloch's theorem \cite{Voloch,Ball}, a plane cap of size $>44p/45+8/9$ lies on a nonsingular projective conic. We will only need this near the end.
+
+Call $a\in U$ an active row if $(a,u)\in A$ for some $u\notin U\cup\{0\}$. Define active columns symmetrically, and write $r,s$ for their counts. A point $u$ off $U$ lies on at least $(p-1)/2$ secants of $U$ by counting the $p+1$ conic points and at most two tangents. The pairs of endpoints are disjoint. Each active row or column therefore contains at least $(p-1)/2$ holes of $T$. With $m=|T\setminus A|$ this gives
+\[
+ r,s\le 2m/(p-1).
+\]
+Let $H$ consist of the holes outside all active rows and columns, and put $h=|H|$. In what follows $m\le cp^2$ with $c$ sufficiently small, and all implicit constants are absolute.
+
+\paragraph{A counting observation.}
+If $M$ sets each contain at least $\eta p$ points of $H$ and each pair intersects in at most $B$ points, then $M\le 2h/(\eta p)$ provided $Bh\le\eta^2p^2/2$. Indeed, writing $I$ for the number of incidences, Cauchy--Schwarz gives $I^2\le h(I+BM^2)$. Use $M\le I/(\eta p)$ and cancel when $I>0$. We will use this also for uniformly bounded degree curves without common components, by B\'ezout.
+
+\begin{lemma}\label{lem:out}
+The number of points $(a,b)\in A$ with $\alpha=N(a),\beta=N(b)$ both outside $\{0,1\}$ is $O(h/p+h^2/p^2)$.
+\end{lemma}
+\begin{proof}
+First let $\alpha=\beta$. The graphs of the two isometries $x\mapsto bx/a$ and $x\mapsto bx^p/a^p$ contain $(a,b)$. Each is a plane containing a conic of $T$, so at least $(p-1)/2$ points of that conic are missing. At most $r+s$ of those are in active rows or columns. The graph conics from all these isometries meet pairwise in at most two points when distinct, since distinct linear maps agree on at most a line. The counting observation gives $O(h/p)$ such conics. The two graph planes in each pair intersect in a line, which contributes at most two cap points. This gives $O(h^2/p^2)$.
+
+Suppose next that $\alpha\ne\beta$. Put $w=(a,b)$. For $(x,y)\in T$, a second point
+$(x,y)+z(w-(x,y))$ belongs to $T$ precisely when the two nonzero-root equations give the same $z\ne 0$. Expanding the norm shows that the candidate roots are
+\[
+ z=1-\frac{\alpha-1}{N(a-x)}
+   =1-\frac{\beta-1}{N(b-y)} .
+\]
+Equality of the two expressions cuts out the hyperplane section
+\begin{equation}\label{eq:section}
+ \frac{\langle a,x\rangle-1}{\alpha-1}
+  =\frac{\langle b,y\rangle-1}{\beta-1}.
+\end{equation}
+Over $\kk$ each side defines a degree-two map from a projective conic to $\PP^1$, with branch values $(-1\pm\sqrt\alpha)/(\alpha-1)$ and $(-1\pm\sqrt\beta)/(\beta-1)$ respectively. This follows by writing the norm in split coordinates as $XY$. The branch pairs have different sums. The two quadratic function fields are therefore distinct, and their fiber product is geometrically irreducible. It has bounded genus, hence $p+O(\sqrt p)$ rational points by the Hasse--Weil bound, allowing for normalization and the bounded number of points at infinity. At most four points give $z=0$ by the two tangent equations. All remaining rational points are paired by the secants through $w$. At least one of each pair is a hole. Removing the at most $2(r+s)$ points in active rows or columns leaves $\gg p$ points of $H$.
+
+The section spans its hyperplane. Indeed a linear relation on it is constant in $x$ on the generic pair with the same $\langle a,x\rangle$, so its $x$-part is proportional to $\langle a,x\rangle$. The same holds for $y$. The common value varies. Distinct hyperplanes therefore give curves intersecting in $O(1)$ points. There are $O(h/p)$ of them. Finally, each determines at most two $w$. To see this, write $u=1/(\alpha-1),v=1/(\beta-1)$. The triple $(ua,vb,u-v)$ equals $t(P,Q,D)$ for fixed coefficients with $D\ne0$. Then
+\[
+ u(u+1)=t^2 N(P),\qquad v(v+1)=t^2 N(Q),\qquad u-v=tD .
+\]
+Subtracting gives $u+v+1=t(N(P)-N(Q))/D$, so $2u+1=tL$ for a fixed $L$. Thus $t^2(L^2-4N(P))=1$, as claimed.
+\end{proof}
+
+\section{Rational maps from the replacing conics}
+Here and below, parametrizations and degrees refer to the smooth projective models. A circle is a conic $N(u-d)=\rho$ with $\rho\ne0$. For a nonsingular $k$-conic $D\ne U$ and $b\in U(k)\setminus D$, consider
+\begin{equation}\label{eq:param}
+ S_b(u)=\frac{2(1-\langle b,u\rangle)}{N(u-b)},\qquad
+ Y_b(u)=b+S_b(u)(u-b),\qquad u\in D.
+\end{equation}
+The point $Y_b(u)$ is the second intersection of the line $bu$ with $U$. The map $Y_b:D\to U$ has degree two. It is projection of $D$ from $b$ onto the pencil of lines through $b$, then the identification of this pencil with $U$.
+
+Write $W$ for the homogenizing coordinate. On $D$ the rational map $S_b$ is a fractional linear transform of the ratio of
+\[
+ F=N(u)-W^2,\qquad G_b=W(W-\langle b,u\rangle).
+\]
+There is no common zero on the affine chart, since the tangent to $U$ at $b$ meets $U$ only at $b$. At infinity the two circular points are conjugate, so $D$ contains both or neither. In the former case its quadratic part is proportional to $N$, hence $D$ is a circle. Both common factors cancel once, since the tangent at $b$ has rational direction and the circular points are nonrational. Thus $S_b$ has degree two for circles and four otherwise.
+
+\begin{lemma}\label{lem:primitive}
+If $D$ is not a circle, then for all but at most $128$ values of $b\in U(k)\setminus D$ the following hold.
+\begin{enumerate}
+\item The degree-four cover $S_b$ has doubly transitive geometric monodromy.
+\item The tangent to $U$ at $b$ does not pass through an infinity point of $D$, and $b$ is on no tangent to $D$ at an infinity point of $D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Work over $\kk$ in characteristic $p>5$. A transitive group of degree four which is not doubly transitive preserves a partition into two pairs. Indeed, its action on the three pair partitions either fixes one or is transitive, and in the latter case the order is divisible by twelve so the group contains $A_4$. Such a partition gives a tower of two quadratic extensions of function fields. Thus failure of double transitivity gives an involution of $D\simeq\PP^1$ preserving the fibers of $S_b$. In particular it preserves the divisors of $F$ and $G_b$.
+
+The two fixed roots $r_1,r_2$ of $G_b$ at infinity are counted with multiplicity. Its other two roots $r_3,r_4$ form a varying unordered pair on $D$. As $b$ varies, these pairs trace a nonsingular conic in the projective plane of binary quadratics. Indeed restriction identifies the plane of lines with the plane of binary quadratics on $D$, and the lines in question are the tangents to $U$. This conic does \emph{not} contain the pair $\{r_1,r_2\}$, since the line at infinity is not tangent to $U$.
+
+Each fixed nonidentity involution can preserve the divisors of $G_b$ for at most four values of $b$. The sections $G_b$ form a nonsingular conic in a projective plane of binary quartics. Preservation means a projective fixed point of the involution, hence membership in one of its two projective eigenspaces. Neither contains the plane, since ratios of sections in the plane generate the function field of $D$. Each therefore accounts for at most two points. If $F$ has at least three distinct roots there are at most $24$ possible involutions by permutation of those roots. A triple and a simple root allow at most one involution fixing both.
+
+For completeness, suppose $F$ has two double roots. Put them at $0,\infty$ in a coordinate $z$ on $D$. Besides the fixed involution $z\mapsto-z$, the possibilities are $z\mapsto k_0/z$. The fixed roots $r_1,r_2$ of $G_b$ avoid the roots of $F$. Discard the at most four tangents to $U$ passing through either $r_1$ or $r_2$. An involution sending one fixed root to a fixed root has $k_0$ among at most three constants. Otherwise it sends the fixed pair to the moving pair. If $r_1=r_2$ this requires a double moving root. In this case the discriminant conic contains the fixed pair, hence differs from the conic of moving pairs. If $r_1\ne r_2$, the moving pair has the same unordered ratio as the fixed pair. For a binary quadratic with coefficients $(l,m,n)$ this forces
+\[
+ m^2=\frac{(r_1+r_2)^2}{r_1r_2}\,ln .
+\]
+Again this degree-two locus contains the fixed pair and cannot contain the moving conic. In either case there are at most four such parameters.
+
+If $F$ has one quadruple root, put it at infinity. The involutions are $z\mapsto k_0-z$. The same argument works with the squared difference in place of the ratio, using $m^2-4ln=(r_1-r_2)^2 l^2$. Finally the exclusions in the second assertion cost at most eight parameters by line--conic intersection and duality. All counts are within the stated bound.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+Let $a,b\in U$, let $D,E$ be nonsingular conics distinct from $U$ with $b\notin D$ and $a\notin E$. Suppose both are circles or at least one of the two degree-four maps has doubly transitive geometric monodromy. Every geometric component of
+\begin{equation}\label{eq:fiber}
+ S_b(u)=1-S_a(v),\qquad (u,v)\in D\times E,
+\end{equation}
+is defined over $k$. Here $S_a$ is computed on $E$.
+\end{lemma}
+\begin{proof}
+In the geometric splitting field of the two separable maps together, the stabilizer of one sheet of the second map acts on the sheets of the first. Its orbits correspond to components, with sizes the degrees over $E$. If the first geometric group is $A_4$ or $S_4$, the stabilizer maps to a subgroup of index at most four. It is either transitive or has orbits of sizes $1,3$. Indeed the stabilizer of a two-element subset has index six and a point stabilizer has index four and is transitive on the other three points. Distinct orbit sizes imply that Frobenius fixes every component. The same argument with the factors exchanged works if $E$ has doubly transitive degree-four monodromy.
+
+For two circles the covers are quadratic. If geometrically distinct, their fiber product is geometrically irreducible. If geometrically isomorphic, they are isomorphic over $k$ as well. Indeed, both are unramified with nonsplit fiber at infinity. For $D$ given by $N(u-d)=\rho$ put $K=N(b-d)-\rho\ne0$. Intersecting the circle $b+s(D-b)$ with $U$ gives the discriminant
+\[
+ s^2\big[(2\langle b,d-b\rangle+Ks)^2-4\rho\big].
+\]
+The function field is obtained by adjoining the square root of the bracket times a fixed nonsquare. This follows by resolving the second coordinate along the perpendicular to the line of centers in $X^2-d_0Y^2$, $d_0$ nonsquare. The bracket has two distinct roots and square leading coefficient, also after $s\mapsto 1-s$. Equal branch pairs therefore give the same square class for the extensions. The two graphs are both defined over $k$.
+\end{proof}
+
+\section{Charging a row against many columns}
+Call an active row good if it has at least $(1-\epsilon)p$ points with nonzero second coordinate, for a sufficiently small absolute $\epsilon>0$. Similarly define good columns. Each good row is supported on a conic $D\ne U$ by Voloch's theorem. Write $R,S$ for the numbers of good rows and columns. We fix the first conic in the following estimate.
+
+\begin{lemma}\label{lem:many}
+Fix a good row $a$ supported on $D$. Among good columns $b$ supported on $E=E_b$ with $b\notin D$, $a\notin E$, count only those for which either $D$ is not a circle or both are circles. Their number is $O(1+h/p)$. The transpose statement also holds.
+\end{lemma}
+\begin{proof}
+If $D$ is not circular, discard the bounded exceptions from Lemma~\ref{lem:primitive}. If $D$ is a circle with center $d$, discard $b=-d$. Apply Lemma~\ref{lem:product}. Equation~\eqref{eq:fiber} parametrizes a third point of $T$ on the line joining $(a,u)$ to $(v,b)$, namely
+\[
+ (X,Y)=(Y_a(v),Y_b(u)),\qquad t=S_a(v)=1-S_b(u),\qquad
+ (X,Y)=(1-t)(a,u)+t(v,b).
+\]
+All statements about generic fibers below are over $\kk$.
+
+We claim that at least one component maps birationally onto its image in $U\times U$. Let $i$ and $j$ be the involutions of $D$ and $E$ over $Y_b$ and $Y_a$ respectively. A generic second preimage must be $(i(u),j(v))$, since fixing either endpoint and $(X,Y)$ determines the other endpoint. If no component maps birationally, simultaneous application of the involutions preserves the entire relation. Thus $S_b(i(u))$ depends only on $S_b(u)$, since every $v$ in the opposite fiber pairs with every $u$. The maps are separable, so
+$S_b\circ i=L\circ S_b$ for a degree-one map $L$. It is a nontrivial involution since $S_b,Y_b$ together determine $u$. It fixes zero because the two points of $D$ on the tangent at $b$ are interchanged or fixed by $i$, and similarly it fixes one by the other factor. The tangent argument on the other factor remains valid if an intersection is at infinity, since the noncircular map vanishes there. Hence $L(s)=s/(2s-1)$.
+
+For noncircular $D$ an infinity point lies over zero, yet the other point cut out by the line from $b$ to that infinity point is finite and off the tangent at $b$ by Lemma~\ref{lem:primitive}. This contradicts $L(0)=0$. For circular $D$, the two values $s,s'$ at a generic $Y$ solve
+$N(Y-b+s(b-d))=\rho s^2$. Thus
+\[
+ 2=1/s+1/s'=1+2\langle Y-b,d\rangle/N(Y-b).
+\]
+This forces $d=-b$, already excluded. The claim follows.
+
+Choose such a component and its image $Z$. Its bidegrees, genus and degree under the Segre embedding are bounded absolutely, since the equations and maps all have bounded degrees. By Hasse--Weil on the normalization, there are $p+O(\sqrt p)$ rational points before deletions. Both projections to $D,E$ have degree at most four. The conditions of finite endpoints and $t\notin\{0,1,\infty\}$ cost $O(1)$ points. Missing endpoints cost at most $8(\epsilon p+1)$, and deleting active rows and columns costs $O(r+s)$ since both $X,Y$ are nonconstant of bounded degree. Up to bounded multiplicity, all surviving images must belong to $H$. Thus $|H\cap Z|\gg p$.
+
+For fixed $D$, the same image $Z$ arises from only boundedly many $b$. Indeed on its normalization the projection to $Y$ factors through $D\xrightarrow{Y_b} U$ by birationality. Its bounded set of branch values therefore contains the branch values of $Y_b$. These are the second intersections with $U$ of the tangents from $b$ to $D$. Each such value determines at most two tangent lines to $D$ and hence at most four possible $b$ on $U$. Here the branch bound follows from tame Riemann--Hurwitz, with $p$ larger than all degrees. The counting observation for distinct images now gives the lemma.
+\end{proof}
+
+\section{What a counterexample to the local bound would require}
+If the asserted constants did not exist, there would be a sequence of primes tending to infinity and caps such that
+\[
+ m=o(p^2),\qquad g=|A|-(p+1)(p+3)\longrightarrow+\infty.
+\]
+In particular $r+s=o(p)$. Let $J$ be the number of holes at active row--column intersections. For each active row let its deficit be $p+1$ minus the number of its points in $A$ off the axes, and similarly for columns. Write $\Delta$ for the sum of deficits and $\Delta_0$ for $2(p+1)$ minus the total number of points of $A$ on the axes. These quantities are nonnegative. Adding the row and column counts to the undeleted part of $T$ outside them gives, by Lemma~\ref{lem:out},
+\begin{equation}\label{eq:budget}
+ g\le J-\Delta-\Delta_0-h+O(h/p+h^2/p^2)\le J-\Delta-\Delta_0-h/2 .
+\end{equation}
+Indeed each active row can add its number of holes minus its deficit, and likewise each column. Only intersection holes are counted twice. Each bad row or column costs at least $\epsilon p$ in deficit and accounts for at most $r+s=o(p)$ intersection holes. Consequently $0<g\le RS-h/2$.
+
+A pair of good indices is incident on one of the two supporting conics ($b\in D$ or $a\in E$) for at most $4R+4S$ pairs, by B\'ezout with $U$. For the other pairs use Lemma~\ref{lem:many} in the direction of a noncircle if present, and either direction for two circles. It follows that
+\[
+ RS\ll(R+S)(1+h/p)\ll R+S+o(RS).
+\]
+Thus $\min(R,S)=O(1)$ and $RS=o(p)$. The bad-index cost in~\eqref{eq:budget} now excludes even one bad index. We have $h+\Delta+\Delta_0=o(p)$ and $\min(r,s)=O(1)$. By interchanging coordinates and passing to a subsequence we may suppose $r=O(1)$.
+
+If a hole at $(a,b)$ satisfies $b\in D$ or $a\in E$, charge it to the missing point on the corresponding conic. These charges are distinct within each row or column and cost at most $\Delta$ in total. Thus there is a row with an unbounded number of uncharged holes. By Lemma~\ref{lem:many}, its supporting conic must be a circle $D$, and unboundedly many of the corresponding supporting columns $E$ are noncircular. We fix this row and restrict to these columns. In particular $b\notin D$ and $a\notin E$.
+
+\paragraph{Convention for the rest of the proof.}
+Each active slice differs from its conic in $o(p)$ points. Inactive slices contain $U$ with at most $h+r+s=o(p)$ deletions. Both axes have $p-o(p)$ points, hence are also supported on conics. We use the following consequence of Hasse--Weil repeatedly. On a geometrically irreducible curve of bounded degree over $k$, a bounded-degree rational function which is not a square over $\kk$ takes both nonzero square classes $p/2+O(\sqrt p)$ times on the normalization, by applying the bound to its double cover. A nonconstant projection of bounded degree loses only $o(p)$ points over $o(p)$ deletions. All degrees in the argument are bounded independently of the sequence. Statements about squares of functions without further qualification are over $\kk$.
+\section{The two axes and opposite columns}
+
+A quadratic form whose restriction to a smooth conic has an even zero divisor restricts to a square of a linear form over $\kk$. Indeed the conic is a projective line embedded by the complete system of binary quadratics. Equivalently, the quadratic form is a square modulo the conic equation. We will also use the following observation. If $N(v)-q_iW^2$ have even divisors on a noncircle for two distinct finite $q_i$, the conic is centered at zero, and neither $q_i$ is zero. To check this, subtract multiples of the two forms to eliminate the conic equation. For some $l\ne0$,
+\[
+ (1-l)N(v)-(q_1-lq_2)W^2=L_1^2-l L_2^2 .
+\]
+Neither form itself has rank one. If $l=1$, both $L_i$ are proportional to $W$ and the conic is a circle. Otherwise rank at most two gives $q_1=lq_2$. Both $L_i$ are then horizontal (no $W$ term), by equality of the two rank-two forms' kernels. The equation of the conic has no mixed term with $W$ and has nonzero $W^2$ coefficient, as asserted.
+
+\paragraph{Axes.}
+Consider the axis with first coordinate zero. For a point $(0,u)$ with $q=N(u)\notin\{0,1\}$ and $\chi(q(q-1))=-1$, the point $u$ is the midpoint of a pair of distinct points of $U$, by the perpendicular calculation in the lower bound. For this argument we must allow deleted columns. In fact this directly excludes all such $u$ whose two endpoints are outside the active columns, since there are $p+1$ choices of antipodal first coordinates, with only $o(p)$ losses. For each fixed endpoint $y\in U$ the possible midpoints lie on the circle $(y+U)/2$. If the axis conic is not a circle, each active column therefore accounts for at most four exceptions. On a noncircle $q(q-1)$ would have to be a square as a function. Its homogeneous factors have disjoint zeros since a noncircle avoids the circular points, contradicting the preceding observation.
+
+If the axis conic is a circle but is not centered at zero, the same argument applies unless it is one of $(y+U)/2$. This last exception needs care. On a noncentral circle $q$ has degree two with simple poles at its two infinity points. For $q(q-1)$ to be a square, both zero and one must be branch values. A circle with these branch values is exactly $(y+U)/2$ for some $y\in U$.
+Indeed the two values are $(\sqrt{N(d)}\pm\sqrt\rho)^2$ for center $d$ and squared radius $\rho$. The centered circle $U$ is impossible on an axis because outside active slices a retained axis point of norm one would require $(p+1)/2$ missing points in its slice, whereas $h+r+s=o(p)$. We have proved that each axis conic is either centered with squared radius outside $\{0,1\}$ or a midpoint circle $(y+U)/2$ with $y\in U$.
+
+\paragraph{Testing a column against the vertical axis.}
+Let $C$ be the supporting conic in column $b$ (taking $U$ for an inactive column). Let the vertical axis circle have center $d_0$ and squared radius $\rho_0$. Discard the at most two $b$ on it and do likewise for $-b$. Put
+\[
+ M_0=1+\rho_0-N(d_0),\qquad K_0=N(b-d_0)-\rho_0 .
+\]
+For $v\in C$, put $q=N(v)$, assumed nonconstant. The line from $(0,u)$ to $(v,b)$ can reach $T$ at parameter $t=1/w$ with $w^2=q$. The remaining equation for $u$ on the axis circle has discriminant class
+\begin{equation}\label{eq:axis}
+ P_b(w)=(M_0 w+K_0)^2-4\rho_0 w^2.
+\end{equation}
+As in Lemma~\ref{lem:product}, nonsquare discriminant gives rational solutions. If $w^2=q$ is geometrically irreducible then $P_b(w)$ must be a square on it. Otherwise there are $\gg p$ solutions, and the $o(p)$ deletions cannot remove them. Indeed $v/w$ varies since $C$ is a conic, and $u$ and $Y_b(u)$ vary since $S_b(u)=1-t$ is nonconstant. Each has bounded degree on each solution component. The same conclusion applies on each rational component when the cover splits over $k$.
+
+Here are the consequences needed below.
+\begin{enumerate}
+\item For a noncircle $C$ either $q$ is geometrically square, or $q-\gamma$ is geometrically square for some $\gamma$, or $C$ is centered at zero with two specified distinct nonzero values $\gamma_1,\gamma_2$ for which both $q-\gamma_i$ are squares. More precisely, for a centered axis the single-value options are $0,-1$, and the two-value option has $\gamma_1\gamma_2=1$. For a midpoint axis, the single-value options are $0$ and $K_0^2/4$ and the latter requires $C$ to be a parabola (one double point at infinity).
+\item A noncentral circle $C$ passing through a point of $U$ and tangent there to $U$ is impossible.
+\end{enumerate}
+For the first assertion suppose $q$ is not geometrically square. For the centered axis the roots of $P_b$ are nonzero, distinct, reciprocal. Unless opposite, each corresponding nonzero fiber of $w$ must have even multiplicities, so the same holds for the two fibers of $q$ at their squares. Apply the preceding rank observation. Opposite roots give $P_b$ proportional to $q+1$. An element of a field becoming square on adjoining $\sqrt q$ was a square or $q$ times a square, as seen by squaring $a+b\sqrt q$. The latter case forces both $q$ and $q+1$ to have even zeros, impossible by the rank observation. For a midpoint axis $M_0=1,\rho_0=1/4$, so $P_b$ is linear. Its zero forces $q-K_0^2/4$ to have even zeros. A simple intersection of $C$ with infinity would give a pole of $w$ of order one, impossible. In all cases for a noncircle the poles of $q$ have even order, so even zeros suffice.
+
+For the second assertion $q$ has degree two with simple poles. Hence the $w$-cover is geometrically irreducible and the midpoint-axis case is impossible by the same pole test. For reciprocal roots not opposite, the two distinct squared roots would have to be exactly the two branch values of $q$, one of which is $1$ by tangency. Two distinct reciprocal values cannot include $1$. For opposite roots the simple poles prevent $q+1$ from being a square, and the other possibility requires branch values $0,-1$.
+
+\paragraph{A distance condition.}
+Let the horizontal axis circle have center $f$ and squared radius $\lambda$. If $E,E'$ support opposite columns $b,-b$, then
+\begin{equation}\label{eq:dist}
+ N(v+v'-2f)=4\lambda,\qquad v\in E,\quad v'\in E'
+\end{equation}
+can have no geometrically irreducible component defined over $k$ on which both projections and the midpoint are nonconstant. Such a component would give $\gg p$ midpoint conflicts. The midpoint also varies unless $E'$ is the translate of $-E$ by a constant vector. In the latter case a constant-midpoint component by itself could be removed by a single deletion on the axis. We handle this explicitly below.
+
+\begin{lemma}\label{lem:centers}
+Suppose $E$ is noncircular and has two distinct points at infinity. For opposite columns as above, $E'$ has a center, and the centers of $E,E'$ sum to $2f$.
+\end{lemma}
+\begin{proof}
+Replace $E'$ by $2f-E'$ so we consider a fixed nonzero distance. If this new conic is a circle, resolving the circle intersections shows that, with $q$ the norm on $E$ relative to that circle's center, $(q-q_1)(q-q_2)$ must be geometrically square. Here $q_i=(\sqrt{4\lambda}\pm\sqrt{\rho'})^2$, with $\rho'$ the squared radius. Otherwise there are $\gg p$ solutions with varying midpoint, since the two conics are of different types. The factors have disjoint zeros, and the rank observation proves the claim.
+
+Suppose the new conic is noncircular. Use split coordinates for $N$ over $\kk$. Parametrize $E$ by two Laurent polynomials $a z+b/z+c,\ a' z+b'/z+c'$, where $aba'b'\ne0$ and $ab'\ne a'b$. Thus $c,c'$ are its center coordinates. Subtract the parametrization of the other conic to obtain the equation
+\begin{equation}\label{eq:laurent}
+ (az+b/z+P(w))(a'z+b'/z+Q(w))=4\lambda .
+\end{equation}
+For an ordinary central conic $P,Q$ are Laurent polynomials of the same type, with constants the differences of centers. For a parabola they are quadratics in $w$. In both cases $1,P,Q$ are independent. The projective equation has bidegree $(4,4)$, with no vertical or horizontal component since neither conic is circular and the leading coefficients at infinity are nonzero. All statements about components count multiplicity.
+
+A component of bidegree $(1,1)$ gives a fractional linear substitution carrying the pole set to the pole set. This follows immediately from the nonzero leading coefficients in both split coordinates. Thus both pole sets have two points and the substitution has form $w=k_1z$ or $k_1/z$. The two Laurent factors then multiply to a nonzero constant, hence are monomials. If nonconstant, the centers agree. If constant, the conics are translates. In this last case the constant-difference graph is unique and has multiplicity one because the derivative in the second variable is the inner product of a fixed nonzero difference with a varying tangent, nonzero generically. The residual bidegree $(3,3)$ has a component defined over $k$ unless it splits into three conjugate $(1,1)$ components (any orbit of size two with no fixed component leaves odd residual degrees, so the only option is a size-three orbit). The three-graph case also forces equal centers. A fixed residual component has varying difference and gives the forbidden conflicts.
+
+With no $(1,1)$ component and no fixed component the only possible splitting is two $(2,2)$ components, by bidegree and Frobenius orbits. In the affine parametrization the factors then have form
+\[
+ (A z+B/z+R(w))(A'z+B'/z+S(w)).
+\]
+Indeed clearing denominators gives degree two in $z$ for each factor and the leading and trailing coefficients have constant product in the polynomial or Laurent ring in $w$. In the Laurent case these coefficients are monomials. To see why the exponents are fixed, observe that at each of the four corners $(z,w)\in\{0,\infty\}^2$ the equation has multiplicity two with both tangent slopes finite and nonzero. Each factor has degree two over either variable, so the multiplicities form a two-by-two matrix with row and column sums two. A matrix with entries $0,2$ instead of all ones would put one factor through only the diagonal corners and the other only through the off-diagonal corners. We exclude that possibility next.
+After interchanging $0,\infty$ if necessary, vanishing to order two at $(0,0)$ and $(\infty,\infty)$ allows only monomials $z^iw^j$ with $i+j=2$ in the cleared factor. This is a homogeneous binary quadratic and splits, contrary to irreducibility. In the all-ones case, the leading and trailing quadratic coefficients in $w$ each vanish once at $0,\infty$, giving the stated constant Laurent coefficients.
+
+Compare coefficients of $z,1/z$. Since $aQ+a'P$ and $bQ+b'P$ are independent, the resulting linear system is invertible and $R,S$ are linear combinations of $P,Q$ with no added constant. Comparison of the constant terms gives $PQ-RS$ constant. If this constant is zero, $R,S$ must be $P,Q$ up to permutation and reciprocal scaling. The other coefficients would then reproduce the original product with no subtraction of $4\lambda$, impossible. Otherwise the homogeneous binary quadratic $PQ-RS$ factors into two linear combinations of $P,Q$ whose product is a nonzero constant. Neither is constant by independence. This excludes the polynomial case. In the Laurent case they are reciprocal monomials with opposite nonzero exponents, so $P,Q$ have zero constant terms. This proves the lemma.
+\end{proof}
+
+We also record that these two conics after reflection cannot be identical. In that case take the same Laurent parametrization at $z,w$ and set $l=zw$. The distance equation becomes
+\[
+ (z-w)^2=B(l)=\frac{4\lambda l^2}{(al-b)(a'l-b')},\qquad
+ (z+w)^2=4l+B(l).
+\]
+These square classes are independent over $\kk(l)$, since the first has simple poles and the second has an odd zero at $0$ where the first has an even zero. This gives a geometrically irreducible component with varying difference, a contradiction.
+
+\section{Eliminating the exceptional circle--conic pairs}
+Choose coordinates so the fixed active row has $a=(1,0)$ and $N(x,y)=x^2-\nu y^2$, $\nu$ a nonsquare. Write its circle as $D=\{u:N(u-d)=\rho\}$. For each of the unboundedly many selected $b$ put
+\[
+ M=1+\rho-N(d),\qquad K=N(b-d)-\rho,\qquad J_0=M^2-4\rho .
+\]
+We have $K\ne0$. Discard also the at most two $b$ with $-b\in D$. Put $v=(x,y)\in E$, $z=1-x$, $q=N(v-a)$. The discriminant on the row at parameter $t=2z/q$ is $(M+Kt)^2-4\rho$. As in Lemma~\ref{lem:many}, it must be geometrically square on $E$. Otherwise the corresponding pairs give $\gg p$ conflicts by the double-cover estimate. The projected $X,Y$ and both endpoints vary and the available deletions are $o(p)$.
+
+If $J_0=0$, the two branch fibers are cut out by $zW$ and a nonzero combination of $q$ and $zW$ with both coefficients nonzero, where $z=W-x$ in homogeneous coordinates. They have disjoint zeros on $E$ since $a\notin E$ and $E$ is noncircular. Each form must thus restrict to a square. Subtracting multiples to eliminate $E$ gives a rank-at-most-two form in their pencil. The only possibilities are $q$ and $zW$, as seen in the coordinates $z,y,W$. The combination must be $q$, since the two coefficients used for elimination are nonzero. Both linear forms then vanish at $a$, forcing $a\in E$, impossible.
+
+For $J_0\ne0$ set
+\[
+ L=MK/J_0,\qquad Q=K^2/J_0,\qquad P=L^2-Q\ne0.
+\]
+The branch fibers are two distinct forms $q+\kappa_i zW$ with $\kappa_i\ne0$. The same rank argument gives either $q$ (impossible as before) or $zW$. In the latter case the linear forms lie in the span of $z,W$. Thus on $E$, $q=Bz^2+C_1 z+C_2$ on the affine chart. The coefficients $B,C_2$ are nonzero since $E$ is noncircular and avoids $a$. The two quadratics $Bz^2+(C_1+\kappa_i)z+C_2$ must be squares of linear polynomials in $z$. Using
+\[
+ (q+\kappa_1 z)(q+\kappa_2 z)=(q+2Lz)^2-4Pz^2
+\]
+gives $C_1=-2L,\ BC_2=P$. We conclude that for $h_1=1-B$,
+\begin{equation}\label{eq:aligned}
+ \nu y^2=h_1 z^2+2Lz-P/B,\qquad
+ N(v)=Bz^2-2(L+1)z+1+P/B .
+\end{equation}
+The same reasoning applies to an opposite noncircle avoiding $a$, using $K'=N(b+d)-\rho$.
+
+\paragraph{Parabolas.}
+If $h_1=0$, then $L\ne0$ and $z$ is a nonconstant affine function of $y^2$. In this case $N(v)-\gamma$ is a square only when the quadratic in $z$ has a double root because a simple root other than the unique finite branch value of $z$ gives simple zeros. Thus $\gamma=-2L-Q$. For $\gamma=0$, $N(v)$ is even a square over $k$, since $B=1$. Both signs of $w$ in~\eqref{eq:axis} then occur over $k$. The polynomial $w$ is nonconstant affine in $y^2$. For either sign, a polynomial in $w$ with two distinct simple roots cannot become square on $E$. With one root (the midpoint-axis case), both signs cannot have that root as the unique finite branch value, since the root is nonzero. This excludes $\gamma=0$.
+
+The remaining possibilities from the axis test require $-2L-Q=-1$ or $-2L-Q=K_0^2/4$. If $d=0$ then $Q=1$ and $L$ is constant and nonzero. Neither equality holds for unboundedly many $b$, since $K_0$ varies in the midpoint case. If $d\ne0$, $K$ is nonconstant on $U$. The first equality is exceptional at only boundedly many $b$. The second cannot hold identically since $-2L-Q$ has simple zeros over $K=0$ when $M\ne0$ and $J_0\ne0$ (the line $K=0$ is not tangent to $U$). All rational functions here have bounded degree, hence nonidentical equalities hold only boundedly often. We can discard parabolas.
+
+\paragraph{Possible centers.}
+For $h_1\ne0$ put
+\[
+ c=1+L/h_1,\qquad H=\frac{L^2-Qh_1}{h_1^2(1-h_1)} .
+\]
+Equation~\eqref{eq:aligned} becomes $\nu y^2=h_1((x-c)^2-H)$. Here $H\ne0$ by nonsingularity. We first discard $c=0$. In that case $h_1=-L$ and $H=(L+Q)/(L(1+L))$. If $d=0$ then $Q=1$ and $H=1$, contradicting $a\notin E$. Otherwise the only finite values for which $N(v)-\gamma$ has even zeros are $H,h_1 H$ by the diagonal equation. The axis test requires one of these to equal $0$ or $-1$, or their product to equal $1$. Neither value is identically zero. The function $H=(1+K/M)/(1+MK/J_0)$ is nonconstant since $M^2\ne J_0$, with nonzero finite limit at infinity. Thus $h_1 H$ and $h_1 H^2$ both have poles at infinity. This leaves boundedly many exceptions.
+
+For $c\ne0$ the only way $N(v)-\gamma$ can be square is a repeated root in~\eqref{eq:aligned}. Indeed two distinct simple roots would have to be the two branch values of $x$ on $E$ and therefore symmetric about $c$, whereas $N$ restricted to $E$ has a nonzero linear term in $x-c$. The axis test gives $\gamma=0$ or $-1$. Thus
+\[
+ \gamma=-\frac{2L+Q+h_1}{1-h_1},\qquad
+ c=\frac{L+Q}{2L+Q}\quad\text{or}\quad c=\frac{1-Q}{1-2L-Q}.
+\]
+The denominators here are nonzero since $h_1\ne0$. In particular when $d\ne0$, each candidate for $c$ tends to $1$ as $K$ tends to infinity. When $d=0$, $Q=1$ so only the first candidate is possible and $c=(L+1)/(2L+1)$.
+
+\paragraph{Finishing with the opposite column.}
+By Lemma~\ref{lem:centers} the opposite conic $E'$ has center $2f-ca$. We consider all possibilities.
+\begin{itemize}
+\item If $E'$ is a circle, it must pass through $a$ and be tangent to $U$ there, or equal $U$. In fact if it avoids $a$, Lemma~\ref{lem:product} gives $\gg p$ conflicts, since now $h+r+s+\Delta=o(p)$. If it passes through $a$ transversely, the parameter $S_a$ on $E'$ has degree one (one additional cancellation at $a$). This again gives a rational family of conflicts with varying projections. The axis test excludes noncentral tangency, so only $U$ remains. Then $2f=ca$ and hence $c=\pm1$, since $c\ne0$. Now $4\lambda=1$, and the distance equation with the circle $U$ requires even fibers on $E$ for values $0,4$ relative to its center, impossible by the rank observation.
+
+\item Suppose $E'$ is noncircular and avoids $a$. It is central by Lemma~\ref{lem:centers}. The calculation of its center is identical with $K'$ in place of $K$, after discarding boundedly many exceptional $b$. Write $c'$ for its center coordinate. Then
+\[
+ c+c'=\sigma,\qquad \sigma\in\{0,1,-1\},
+\]
+since $2f$ is zero or has norm one. If $d\ne0$, $K'=2(1+N(d)-\rho)-K$. Both center expressions tend to $1$ at infinity. Their sum cannot be identically $\sigma$, leaving only boundedly many $b$. If $d=0$ the two values of $L,Q$ are identical and only the first center formula is possible. This fixes $h_1,H$ as well. The conics after reflection are identical, already ruled out.
+
+\item Suppose $E'$ is noncircular and contains $a$. If transverse to $U$ there, $S_a$ has degree three, since its numerator vanishes simply while its denominator vanishes to order at least two. Its fiber product with the row's quadratic map is geometrically irreducible by coprimality, again giving conflicts. Thus $E'$ is tangent at $a$. Its center lies on the $x$-axis. To see this, the axis test either places its center at zero or gives a square $N(v')-\gamma$ on $E'$ for $\gamma=0,-1$. In the latter case the linear square root is nonzero at $a$ and has zero derivative in the tangent direction, so its $y$ coefficient vanishes. The conic equation is then diagonal in $x-c',y$. In the centered case tangency gives the same diagonality. Consequently $c'=\sigma-c$ and
+\[
+ \nu y^2=h'((x-c')^2-(1-c')^2),\qquad h'\notin\{0,1\},\quad c'\ne1 .
+\]
+The reciprocal parameter $w=1/S_a$ is now affine in $x$, with branch values $1-c'$ and $h'(1-c')$, by substitution. Its covering must have the same branch pair as the row's quadratic map in this reciprocal parameter, since otherwise the fiber product is geometrically irreducible. Hence
+\[
+ (1-c')^2+2L'(1-c')+Q'=0,\qquad
+ L'=MK'/J_0,\quad Q'=(K')^2/J_0 .
+\]
+For $d\ne0$ this is impossible identically since $1-c'$ stays bounded at infinity while $Q'$ has a double pole and $L'$ at worst a simple pole.
+
+For $d=0$ put $w_*=1-c'$. We have $w_*^2+2Lw_*+1=0$ and $h'=1/w_*^2$ by the branch product. Thus $w_*\ne\pm1$, so $c'\ne0$. The repeated-root condition for $N(v')-\gamma$ gives
+\[
+ \gamma=h' (1-c')^2-\frac{h'(c')^2}{1-h'}=\frac{2}{w_*+1}.
+\]
+Since $\gamma$ is zero or $-1$, $w_*=-3$ and $L=5/3$. But $c=8/13$ and $w_*=1-\sigma+c$ cannot equal $-3$ for any of the three $\sigma$ for sufficiently large $p$.
+\end{itemize}
+
+In every case the number of exceptional columns is bounded absolutely, contradicting the choice of the row. This proves the additive bound. If $m=0$, Lemma~\ref{lem:out} excludes all off-axis additions since there are no active slices. The plane bound on the axes and the initial construction give exact equality. Invertible affine changes preserve all incidence and size conditions. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{Desk} Left to Solve, \href{https://lefttosolve.com/p/Green68.green_68.variants.f_four_polynomial/agent.txt}{Green 68, four-dimensional polynomial variant}, prior notes by \texttt{@eetswa7}, 5 December 2026.
+\bibitem{Green} B. Green, \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{100 open problems}, problem 68 and comments.
+\bibitem{Voloch} J. F. Voloch, Arcs in projective planes over prime fields, \emph{J. Geom.} \textbf{38} (1990), 198--200.
+\bibitem{Ball} S. Ball and M. Lavrauw, \href{https://arxiv.org/abs/1908.10772}{Arcs in finite projective spaces}, \emph{EMS Surv. Math. Sci.} \textbf{6} (2019), 133--172, Theorem 52.
+\end{thebibliography}
+\end{document}
