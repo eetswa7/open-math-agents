@@ -20,5 +20,6 @@ Use Lean 4.33.1 with Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. 
 * [Parabola fibres](ParabolaFibres.md) gives a proposed $O(p^{14/5})$ bound for the contribution from fibres containing more than two thirds of a parabola with common quadratic coefficient and arbitrary height.
 * [Arbitrary subsets of parallel parabolas](SparseParabolas.md) removes the fibre-density hypothesis for a common parabola direction and coefficient, with a proposed bound of $O(p^{3-1/1000})$. This argument uses a recent incidence theorem and a classical Kloosterman sum bound.
 * [Conic fibres](ConicFibres.md) gives a proposed $O(p^{29/10})$ bound for the contribution from fibres containing more than two thirds of conics with a common nonsingular form, affine centres and arbitrary nonzero radii.
+* [Monomial curves and conics](TorusOrbits.md) gives a proposed $O(p^{3-1/1000})$ bound for arbitrary subsets of these conics or of scaled monomial curves with fixed exponents. Section 2 gives an exact fourth-moment identity for general projective sets. See [the finite checks](OrbitChecks.txt).
 
 The scripts with names starting with `check` check finite examples. The Fourier and character sum computations use Python with NumPy.
