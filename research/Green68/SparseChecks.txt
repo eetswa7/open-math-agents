@@ -1,0 +1,9 @@
+p= 3 seed=18: 14 cap points over 7 base points, 84 ordered projected triples, 729 pencils, fourth=5.85185, diagonal=1.95062, residual fourth=0.22597
+p= 5 seed=18: 40 cap points over 20 base points, 1620 ordered projected triples, 15625 pencils, fourth=35.64416, diagonal=3.63392, residual fourth=4.61919
+p= 7 seed=18: 62 cap points over 33 base points, 3372 ordered projected triples, 117649 pencils, fourth=64.09294, diagonal=5.19676, residual fourth=11.70908
+p=11 seed=18: 139 cap points over 86 base points, 16956 ordered projected triples, 1771561 pencils, fourth=301.90302, diagonal=9.31720, residual fourth=89.11467
+p= 3 seed=68: 16 cap points over 9 base points, 126 ordered projected triples, 729 pencils, fourth=10.00000, diagonal=3.33333, residual fourth=0.39844
+p= 5 seed=68: 34 cap points over 16 base points, 846 ordered projected triples, 15625 pencils, fourth=17.68192, diagonal=3.59680, residual fourth=1.61355
+p= 7 seed=68: 57 cap points over 31 base points, 2160 ordered projected triples, 117649 pencils, fourth=44.68817, diagonal=7.28018, residual fourth=5.71641
+p=11 seed=68: 122 cap points over 80 base points, 11076 ordered projected triples, 1771561 pencils, fourth=133.27140, diagonal=11.52100, residual fourth=25.51066
+All checks passed.
