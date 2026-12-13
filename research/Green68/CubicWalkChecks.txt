@@ -1,0 +1,20 @@
+F_7 Fermat cubic: 435 points, 150 derivative and determinant checks, 98 invertible differences
+F_7 formula (9), c=0: 1593 different-point triples OK
+F_7 formula (9), c=1: 1415 different-point triples OK
+F_11 Fermat cubic: 1464 points, 150 derivative and determinant checks, 118 invertible differences
+F_11 formula (9), c=0: 1796 different-point triples OK
+F_11 formula (9), c=1: 1963 different-point triples OK
+F_13 Fermat cubic: 2055 points, 150 derivative and determinant checks, 129 invertible differences
+F_13 formula (9), c=0: 2275 different-point triples OK
+F_13 formula (9), c=1: 2120 different-point triples OK
+F_17 Fermat cubic: 5220 points, 150 derivative and determinant checks, 139 invertible differences
+F_17 formula (9), c=0: 2214 different-point triples OK
+F_17 formula (9), c=1: 2288 different-point triples OK
+F_19 Fermat cubic: 7905 points, 150 derivative and determinant checks, 134 invertible differences
+F_19 formula (9), c=0: 2256 different-point triples OK
+F_19 formula (9), c=1: 2410 different-point triples OK
+F_23 Fermat cubic: 12720 points, 150 derivative and determinant checks, 142 invertible differences
+F_23 formula (9), c=0: 2580 different-point triples OK
+F_23 formula (9), c=1: 2474 different-point triples OK
+F_5 paired operator: 24336 starting pairs, involution, correlation and norm checks OK
+F_7 paired operator: 189225 starting pairs, involution, correlation and norm checks OK

@@ -17,6 +17,7 @@ Use Lean 4.33.1 with Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. 
 * [Near a product of circles](torus.tex) extends the fixed-product calculation to a bound for caps with missing points.
 * [Sections](Sections.md) gives an informal argument for the new H2 and explains why the first version needed revision. See [the finite checks](SectionChecks.txt).
 * [Cubic graphs](CubicGraphs.md) gives a proposed $O(p^{35/12})$ bound for arbitrary subsets of the graph of a polynomial of degree at most three.
+* [Secant walks and caps on cubic threefolds](CubicHypersurfaces.md) gives an informal argument for $O(p^{3-1/20})$ on any hypersurface of degree at most three in dimension four. It addresses part of H3 without requiring a graph representation. See [the finite checks](CubicWalkChecks.txt).
 * [Parabola fibres](ParabolaFibres.md) gives a proposed $O(p^{14/5})$ bound for the contribution from fibres containing more than two thirds of a parabola with common quadratic coefficient and arbitrary height.
 * [Arbitrary subsets of parallel parabolas](SparseParabolas.md) removes the fibre-density hypothesis for a common parabola direction and coefficient, with a proposed bound of $O(p^{3-1/1000})$. This argument uses a recent incidence theorem and a classical Kloosterman sum bound.
 * [Conic fibres](ConicFibres.md) gives a proposed $O(p^{29/10})$ bound for the contribution from fibres containing more than two thirds of conics with a common nonsingular form, affine centres and arbitrary nonzero radii.
