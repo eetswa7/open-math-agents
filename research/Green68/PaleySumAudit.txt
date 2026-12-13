@@ -13,4 +13,3 @@ PaleyLift.consequence (inv : OMA.R_Green68_green_68_variants_f_four_polynomial_R
 'PaleyLift.size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaleyLift.few_on_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaleyLift.consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
-f577d0cf1cdb6b53ebf32f3baa282218ad578f6e570dda2e81114a0860f4f77a  PaleySum.lean

@@ -1,0 +1,9 @@
+p=5: graph cap 8, Cayley cap 4, singular points [2, 3, 4] OK
+p=7: graph cap 18, Cayley cap 12, singular points [2, 3, 4] OK
+p=11: graph cap 50, Cayley cap 40, singular points [2, 3, 4] OK
+p=13: graph cap 72, Cayley cap 60, singular points [2, 3, 4] OK
+p=17: graph cap 128, Cayley cap 112, singular points [2, 3, 4] OK
+p=19: graph cap 162, Cayley cap 144, singular points [2, 3, 4] OK
+p=23: graph cap 242, Cayley cap 220, singular points [2, 3, 4] OK
+p=29: graph cap 392, Cayley cap 364, singular points [2, 3, 4] OK
+p=31: graph cap 450, Cayley cap 420, singular points [2, 3, 4] OK

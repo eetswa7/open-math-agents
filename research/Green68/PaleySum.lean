@@ -33,14 +33,7 @@ namespace OMA.R_Green68_green_68_variants_f_four_polynomial_R2
 def H1 : Prop :=
   ∀ K : ℕ, ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (p : ℕ) [Fact p.Prime],
     ∀ B : Finset (Fin 3 → ZMod p), Green68.MeetsLinesInAtMost 2 B →
-      (∀ F : MvPolynomial (Fin 3) (ZMod p), F ≠ 0 →
-         (F.totalDegree ≤ 2 ∨
-           ∃ (s x z w : MvPolynomial (Fin 3) (ZMod p)) (b : ZMod p),
-             b ≠ 0 ∧ s.totalDegree ≤ 1 ∧ x.totalDegree ≤ 1 ∧
-             z.totalDegree ≤ 1 ∧ w.totalDegree ≤ 1 ∧
-             (∀ i j k l : ZMod p, i • s + j • x + k • z + l • w = 0 →
-               i = 0 ∧ j = 0 ∧ k = 0 ∧ l = 0) ∧
-             F = s * z * w - s * x ^ 2 - MvPolynomial.C b * w ^ 3) →
+      (∀ F : MvPolynomial (Fin 3) (ZMod p), F ≠ 0 → F.totalDegree ≤ 3 →
          (B.filter fun y => MvPolynomial.eval y F = 0).card ^ 4 ≤ K * p * B.card ^ 3) →
       (B.card : ℝ) ≤ C * (p : ℝ) ^ (1 + ε)
 
@@ -340,23 +333,6 @@ theorem few_on_cubic (S : Finset (ZMod p)) (d : ZMod p)
     · exact v1.trans w1.symm
     · exact v2.trans w2.symm
 
-lemma cubic_deg {s x z w : Three (ZMod p)} {b : ZMod p}
-    (hs : s.totalDegree ≤ 1) (hx : x.totalDegree ≤ 1)
-    (hz : z.totalDegree ≤ 1) (hw : w.totalDegree ≤ 1) :
-    (s*z*w - s*x^2 - C b*w^3).totalDegree ≤ 3 := by
-  refine (totalDegree_sub ..).trans (max_le ?_ ?_)
-  · refine (totalDegree_sub ..).trans (max_le ?_ ?_)
-    · refine (totalDegree_mul ..).trans ?_
-      have := totalDegree_mul s z
-      omega
-    · refine (totalDegree_mul ..).trans ?_
-      have := totalDegree_pow x 2
-      omega
-  · refine (totalDegree_mul ..).trans ?_
-    rw [totalDegree_C]
-    have := totalDegree_pow w 3
-    omega
-
 theorem consequence (inv : H1) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →
       ∀ S : Finset (ZMod p), Clique S → (S.card : ℝ) ≤ C * (p : ℝ)^ε := by
@@ -371,11 +347,7 @@ theorem consequence (inv : H1) :
   have hpos : 0 < (p : ℝ) := by exact_mod_cast hp.out.pos
   have bnd : ((liftSet d S).card : ℝ) ≤ C * (p : ℝ)^(1+ε) := by
     apply hC p _ (lift_cap hs hd hns)
-    intro F hf hdeg
-    have hdg : F.totalDegree ≤ 3 := by
-      rcases hdeg with h|⟨s,x,z,w,b,_,ds,dx,dz,dw,_,rfl⟩
-      · omega
-      · exact cubic_deg ds dx dz dw
+    intro F hf hdg
     by_cases he : S.card = 0
     · have empty : liftSet d S = ∅ := card_eq_zero.mp (by rw [size hd,he,zero_mul])
       simp [empty]
