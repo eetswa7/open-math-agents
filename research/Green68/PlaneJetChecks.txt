@@ -1,0 +1,4 @@
+Cofactor checks against known implicit quadrics and cubics: 400
+Chord and involution checks including points at infinity: 29514
+Square-offset plane multiplicities checked: 1552
+These finite checks do not establish asymptotic, geometric or expansion claims.
