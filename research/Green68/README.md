@@ -14,6 +14,7 @@ Use Lean 4.33.1 with Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. 
 
 ## Informal arguments
 
+* [Counting large conic sections](ConicPlanes.md) proposes an upper bound on arbitrary caps of $(44/45)p^3-(353/1980)p^2+O(p)$ using Voloch's theorem. This leaves the exponent three. The argument is independent of the cubic estimate below. See the [finite checks](ConicPlaneChecks.txt).
 * [Near a product of circles](torus.tex) extends the fixed-product calculation to a bound for caps with missing points.
 * [Sections](Sections.md) gives an informal argument for the new H2 and explains why the first version needed revision. See [the finite checks](SectionChecks.txt).
 * [Cubic graphs](CubicGraphs.md) gives a proposed $O(p^{35/12})$ bound for arbitrary subsets of the graph of a polynomial of degree at most three.

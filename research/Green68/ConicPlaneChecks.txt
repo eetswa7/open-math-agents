@@ -1,0 +1,6 @@
+Affine plane sections counted: 482910
+Verified all three factorial moments and the weighted inequality expansion on 9 caps
+Conic graph coefficient checks through order five: 700
+Second term before rounding: -53/396
+Second term with rounding: -353/1980
+Finite checks only. The geometric and asymptotic assertions are not tested here.
