@@ -1,0 +1,6 @@
+p=3, seed=68, projective cap=17, deficient hyperplanes=47 OK
+p=3, seed=263283, projective cap=18, deficient hyperplanes=41 OK
+p=5, seed=68, projective cap=43, deficient hyperplanes=330 OK
+p=5, seed=263283, projective cap=40, deficient hyperplanes=296 OK
+General coefficient: 4*b**4*c**2 + 2*b**4 + 6*b**2*c**2 + 3*b**2 - b + 9*c**2/4 - c + 15/8
+Second coefficient: 3377987/2000000

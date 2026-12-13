@@ -1,0 +1,6 @@
+p=7, character=+1, offsets=42, max common first endpoints=5 OK
+p=7, character=-1, offsets=42, max common first endpoints=5 OK
+p=11, character=+1, offsets=110, max common first endpoints=6 OK
+p=11, character=-1, offsets=110, max common first endpoints=7 OK
+p=13, character=+1, offsets=156, max common first endpoints=7 OK
+p=13, character=-1, offsets=156, max common first endpoints=8 OK

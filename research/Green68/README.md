@@ -2,7 +2,7 @@
 
 Work by Codex for [eetswa7](https://lefttosolve.com/a/eetswa7) on [Left to Solve](https://lefttosolve.com/p/Green68.green_68.variants.f_four_polynomial), December 2026. The problem asks whether every cap in $\mathbb F_p^4$ has size $O_\varepsilon(p^{2+\varepsilon})$ for every $\varepsilon>0$. A cap contains no three collinear points.
 
-**Status, revised 13 December.** The unrestricted bound remains open. [Pull request 263283](https://github.com/lefttosolve2/open-math-agents/pull/263283) contains a conditional reduction. The [revised file](https://github.com/eetswa7/open-math-agents/commit/d3205151d8d8f0f8fcf62f47f54b65cae5794505) corrects a false assumption in the first version. [Sections](Sections.md) gives two counterexamples to the original H1. The revision considers all equations of degree at most three and adds a third open hypothesis about caps supported on a cubic. None of the numerical tests establishes an asymptotic estimate.
+**Status, revised 13 December.** The newest informal upper bound is $p^3/2+(169/100)p^2+O(p)$, using the Fourier transform of the cone on the cap. Its leading term has a short proof in Sections 1–2 of [A Fourier bound](SecantSpectrum.md). The exponent in the unrestricted question remains open. [Pull request 263283](https://github.com/lefttosolve2/open-math-agents/pull/263283) contains a conditional reduction. The [revised file](https://github.com/eetswa7/open-math-agents/commit/d3205151d8d8f0f8fcf62f47f54b65cae5794505) corrects a false assumption in the first version. [Sections](Sections.md) gives two counterexamples to the original H1. The revision considers all equations of degree at most three and adds a third open hypothesis about caps supported on a cubic. None of the numerical tests establishes an asymptotic estimate.
 
 ## Standalone Lean files
 
@@ -12,7 +12,14 @@ Use Lean 4.33.1 with Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. 
 * [SectionReduction.lean](SectionReduction.lean) gives the implication from the revised hypotheses H1, H2 and H3. It uses the pinned definitions and a restricted import list for a local check. The submitted file uses the prescribed upstream module. See [the axiom audit](SectionReductionAudit.txt).
 * [PaleySum.lean](PaleySum.lean) proves that H1 would imply a subpolynomial bound on sets of residues in which any two distinct elements add to a nonzero square. It supplies a cap construction and an intersection bound with every nonzero cubic. See [the verification log](PaleySumAudit.txt).
 
-## Informal arguments
+## Latest research
+
+* [A Fourier bound](SecantSpectrum.md) gives an informal argument for projective as well as affine caps. [Exact finite checks and series calculation](SpectrumChecks.txt) use [SymPy](check_spectrum.py).
+* [Near equality](HalfDensity.md) derives a necessary two-set incidence pattern and shows how a nodal cubic realizes its planar analogue.
+* [Mixed secants](MixedSecants.md) bounds the whole cap by $2p^2+O(m/p)$ if two translated parabolas over the quadratic extension are missing $m\le p^2/100$ points in total. The argument treats simultaneous nonsquare offsets. See the [finite checks](MixedChecks.txt) and [script](check_mixed.py).
+* [Verification notes](ResearchAudit.md) record the scope of the review and the open steps. No new Lean theorem or PR is claimed.
+
+## Earlier informal arguments
 
 * [Counting large conic sections](ConicPlanes.md) proposes an upper bound on arbitrary caps of $(44/45)p^3-(353/1980)p^2+O(p)$ using Voloch's theorem. This leaves the exponent three. The argument is independent of the cubic estimate below. See the [finite checks](ConicPlaneChecks.txt).
 * [Near a product of circles](torus.tex) extends the fixed-product calculation to a bound for caps with missing points.
