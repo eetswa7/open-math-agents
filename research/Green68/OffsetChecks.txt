@@ -1,0 +1,5 @@
+p=3 cap=18 layers=8 cubics=81 graph planes=729
+  four evaluations, plane masses, pencil bijection, grouped weights and Holder OK
+p=5 cap=43 layers=23 cubics=625 graph planes=15625
+  four evaluations, plane masses, pencil bijection, grouped weights and Holder OK
+comparison powers p^23/6 delta^17/6, savings 1/19 and 1/13 OK

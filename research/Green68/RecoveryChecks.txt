@@ -1,0 +1,5 @@
+p=3 seed=68 cap=17 heavy rays=5 recovery, pencils and toggled parity OK
+p=3 seed=14 cap=19 heavy rays=12 recovery, pencils and toggled parity OK
+p=5 seed=68 cap=43 heavy rays=57 recovery, pencils and toggled parity OK
+p=5 seed=14 cap=42 heavy rays=63 recovery, pencils and toggled parity OK
+Coefficient on left: x/2 - 3/8 second term threshold: 1
