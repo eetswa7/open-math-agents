@@ -12,6 +12,7 @@ Use Lean 4.33.1 with Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. 
 
 * [Green68Partial.lean](Green68Partial.lean) gives the general bounds $2(p^2+1)\le f_4(p)\le p^3+1$ for $p\ge5$ and the exact maximum $(p+1)(p+3)$ among caps containing a specified product of norm circles. See [the verification log](Verification.txt).
 * [SectionReduction.lean](SectionReduction.lean) gives the implication from the revised hypotheses H1, H2 and H3. It uses the pinned definitions and a restricted import list for a local check. The submitted file uses the prescribed upstream module. See [the axiom audit](SectionReductionAudit.txt).
+* [Green68Section.lean](Green68Section.lean) proves the small-cap case of R2.H2 and reduces the rest to a pair estimate. See [the remaining geometry](SectionFormalization.md) and [axiom audit](SectionAudit.txt).
 * [PaleySum.lean](PaleySum.lean) proves that H1 would imply a subpolynomial bound on sets of residues in which any two distinct elements add to a nonzero square. It supplies a cap construction and an intersection bound with every nonzero cubic. See [the verification log](PaleySumAudit.txt).
 
 ## Latest research

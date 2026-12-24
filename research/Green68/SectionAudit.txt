@@ -1,0 +1,4 @@
+'Green68Section.small_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green68Section.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green68Section.sparse_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green68Section.h2_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
